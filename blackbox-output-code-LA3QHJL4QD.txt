@@ -1,0 +1,2 @@
+git clone https://github.com/seu-usuario/fitness-app.git
+cd fitness-app

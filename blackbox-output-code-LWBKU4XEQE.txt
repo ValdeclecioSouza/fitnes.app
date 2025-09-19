@@ -1,0 +1,1 @@
+zip -r FitnessApp.zip FitnessApp/

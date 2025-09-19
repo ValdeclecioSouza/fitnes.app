@@ -1,0 +1,24 @@
+fitness-app/
+├── backend/
+│   ├── models/
+│   │   └── User.js
+│   ├── routes/
+│   │   ├── auth.js
+│   │   └── treino.js
+│   ├── .env
+│   ├── package.json
+│   └── server.js
+├── frontend/
+│   ├── navigation/
+│   │   └── AppNavigator.js
+│   ├── screens/
+│   │   ├── HistoricoScreen.js
+│   │   ├── HomeScreen.js
+│   │   ├── LoginScreen.js
+│   │   ├── PerfilScreen.js
+│   │   └── RegisterScreen.js
+│   ├── services/
+│   │   └── api.js
+│   ├── App.js
+│   └── package.json
+└── README.md

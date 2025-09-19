@@ -1,0 +1,35 @@
+import React, { useEffect, useState } from 'react';
+import { View, Text, Button, FlatList, StyleSheet, Alert, ScrollView, Linking } from 'react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import api from '../services/api';
+
+const dias = ['Segunda', 'Terca', 'Quarta', 'Quinta', 'Sexta'];
+
+export default function HomeScreen({ navigation }) {
+  const [diaSelecionado, setDiaSelecionado] = useState('Segunda');
+  const [treino, setTreino] = useState(null);
+  const [token, setToken] = useState(null);
+  const [nome, setNome] = useState('');
+
+  useEffect(() => {
+    async function loadData() {
+      const t = await AsyncStorage.getItem('token');
+      const n = await AsyncStorage.getItem('nome');
+      setToken(t);
+      setNome(n);
+    }
+    loadData();
+  }, []);
+
+  useEffect(() => {
+    if (!token) return;
+    api
+      .get(`/treino/${diaSelecionado}`, { headers: { Authorization: `Bearer ${token}` } })
+      .then(res => setTreino(res.data))
+      .catch(() => Alert.alert('Erro', 'Não foi possível carregar o treino'));
+  }, [diaSelecionado, token]);
+
+  const concluirTreino = () => {
+    api
+      .post('/treino/concluir', { dia: diaSelecionado }, { headers: { Authorization: `Bearer ${token}` } })
+      .then(() => Alert.alert('Sucesso', 'Treino marcado como concluído
